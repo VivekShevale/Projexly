@@ -1,24 +1,20 @@
-import 'dotenv/config';
-import { PrismaClient } from '@prisma/client';
-import { PrismaNeon } from '@prisma/adapter-neon';
-import { neonConfig } from '@neondatabase/serverless';
+import "dotenv/config";
+import { PrismaClient } from "@prisma/client";
+import { PrismaNeon } from "@prisma/adapter-neon";
+import { Pool } from "@neondatabase/serverless";
+import ws from "ws";
 
-import ws from 'ws';
-neonConfig.webSocketConstructor = ws;
+// Optional: configure WebSocket for Neon if needed (for edge environments)
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  webSocketConstructor: ws, // only if you need WebSocket support
+});
 
-// To work in edge environments (Cloudflare Workers, Vercel Edge, etc.), enable querying over fetch
-// neonConfig.poolQueryViaFetch = true
+// Initialize PrismaNeon with a Pool instance
+const adapter = new PrismaNeon(pool);
 
-// Type definitions
-// declare global {
-//   var prisma: PrismaClient | undefined
-// }
-
-const connectionString = `${process.env.DATABASE_URL}`;
-
-const adapter = new PrismaNeon({ connectionString });
+// Use a global PrismaClient instance in development to prevent multiple connections
 const prisma = global.prisma || new PrismaClient({ adapter });
-
-if (process.env.NODE_ENV === 'development') global.prisma = prisma;
+if (process.env.NODE_ENV === "development") global.prisma = prisma;
 
 export default prisma;

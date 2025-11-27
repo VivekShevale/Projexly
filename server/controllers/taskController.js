@@ -96,7 +96,7 @@ export const updateTask = async (req, res) => {
         .json({ message: "You don't have admin privileges for this project." });
     }
 
-    const updatedTask = await prisma.task.create({
+    const updatedTask = await prisma.task.update({
       where: { id: req.params.id },
       data: req.body,
     });
@@ -122,7 +122,7 @@ export const deleteTask = async (req, res) => {
     }
 
     const project = await prisma.project.findUnique({
-      where: { id: tasks.projectId },
+      where: { id: tasks[0].projectId },
       include: { members: { include: { user: true } } },
     });
 

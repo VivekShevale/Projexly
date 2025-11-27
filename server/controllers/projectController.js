@@ -60,7 +60,7 @@ export const createProject = async (req, res) => {
         const projectWithMembers = await prisma.project.findUnique({
             where: {id: project.id},
             include: {
-                members: { iclude: { user: true }},
+                members: { include: { user: true }},
                 tasks: {include: {assignee: true, comments: {include: {user: true}}}},
                 owner: true,
             }
@@ -104,7 +104,7 @@ export const updateProject = async (req, res) => {
 
         const project = await prisma.project.update({
             where: {id},
-            date: {
+            data: {
                 workspaceId,
                 description,
                 name,

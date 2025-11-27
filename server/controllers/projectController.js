@@ -145,7 +145,7 @@ export const addMember = async (req, res) => {
         }
 
         // Check if user is already a member
-        const existingMember = project.members.find((member) => member.user.email === email);
+        const existingMember = project.members.find((member) => member.email === email);
 
         if (existingMember) {
             return res.status(400).json({ message: "User is already a member."});

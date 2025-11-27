@@ -154,8 +154,7 @@ const sendTaskAssignmentEmail = inngest.createFunction(
 margin: 8px 0;">${task.title}</p>
 
 <div style="border: 1px solid #ddd; padding: 12px 16px; border-radius: 6px; margin-bottom: 30px;">
-<p style="margin: 6px 0;"><strong>Description:</strong> $
-{task.description}</p>
+<p style="margin: 6px 0;"><strong>Description:</strong> ${task.description}</p>
 <p style="margin: 6px 0;"><strong>Due Date:</strong> ${new Date(
         task.due_date
       ).toLocaleDateString()}</p>
@@ -200,8 +199,7 @@ date.
 margin: 8px 0;">${task.title}</p>
 
 <div style="border: 1px solid #ddd; padding: 12px 16px; border-radius: 6px; margin-bottom: 30px;">
-<p style="margin: 6px 0;"><strong>Description:</strong> $
-{task.description}</p>
+<p style="margin: 6px 0;"><strong>Description:</strong> ${task.description}</p>
 <p style="margin: 6px 0;"><strong>Due Date:</strong> ${new Date(
         task.due_date
       ).toLocaleDateString()}</p>
